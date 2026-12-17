@@ -1,0 +1,28 @@
+id: demo-protocol-migration
+version: 0.1
+protocol: demo
+target: example-service
+steps:
+  - id: baseline
+    operation: observe
+    phase: assessment
+  - id: assess
+    operation: evaluate
+    phase: assessment
+    field: negotiated_group
+    accepted:
+      - HYBRID-PQ
+    on_failure:
+      finding: Classical key exchange observed
+      gap: The observed negotiation does not meet the workflow's PQ migration criterion.
+      recommendation: Enable a supported hybrid post-quantum key exchange on the test service.
+  - id: verify
+    operation: observe
+    phase: verification
+    scenario: after_change
+  - id: verify-criterion
+    operation: evaluate
+    phase: verification
+    field: negotiated_group
+    accepted:
+      - HYBRID-PQ
